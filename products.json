@@ -1,0 +1,31 @@
+{
+  "shop": {
+    "name": "IceBay",
+    "tagline": "Ice treats, ordered on WhatsApp. We confirm every order personally.",
+    "whatsapp": "919999999999",
+    "currency": "₹"
+  },
+  "products": [
+    {
+      "id": "icelolipops",
+      "name": "Icelolipops",
+      "price": 20,
+      "description": "Frozen lolly on a stick in fruity flavours. Tell us your preferred flavours when you order.",
+      "images": ["images/icelolipops-1.jpg"]
+    },
+    {
+      "id": "duet-sticks",
+      "name": "Duet Sticks",
+      "price": 30,
+      "description": "Twin ice sticks, two flavours in one pack. Tell us your preferred flavours when you order.",
+      "images": ["images/duet-sticks-1.jpg"]
+    },
+    {
+      "id": "chocobar-sticks",
+      "name": "Chocobar Sticks",
+      "price": 40,
+      "description": "Chocolate ice bar on a stick.",
+      "images": ["images/chocobar-sticks-1.jpg"]
+    }
+  ]
+}

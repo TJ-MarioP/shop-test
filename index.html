@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <h1><a href="index.html" id="shopName">Shop</a></h1>
+  <p id="tagline"></p>
+</div></header>
+<main class="wrap">
+  <div id="grid" class="grid" aria-live="polite"><p class="msg">Loading products…</p></div>
+</main>
+<script src="app.js"></script>
+<script>
+loadData().then(({ shop, products }) => {
+  document.title = shop.name;
+  document.getElementById("shopName").textContent = shop.name;
+  document.getElementById("tagline").textContent = shop.tagline || "";
+  const grid = document.getElementById("grid");
+  if (!products.length) { grid.innerHTML = '<p class="msg">No products yet. Check back soon.</p>'; return; }
+  grid.innerHTML = products.map(p => `
+    <a class="card" href="product.html?id=${encodeURIComponent(p.id)}">
+      <img src="${esc(p.images[0] || "")}" alt="${esc(p.name)}" loading="lazy">
+      <h2>${esc(p.name)}</h2>
+      <div class="price">${money(shop, p.price)}</div>
+    </a>`).join("");
+  fixBrokenImages(grid);
+}).catch(() => {
+  document.getElementById("grid").innerHTML = '<p class="msg">Products could not be loaded. Check that products.json is valid JSON.</p>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <h1><a href="index.html" id="shopName">Shop</a></h1>
+</div></header>
+<main class="wrap">
+  <a class="back" href="index.html">‹ All products</a>
+  <div id="product" class="product"><p class="msg">Loading…</p></div>
+</main>
+<script src="app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const root = document.getElementById("product");
+
+loadData().then(({ shop, products }) => {
+  document.getElementById("shopName").textContent = shop.name;
+  const p = products.find(x => x.id === id);
+  if (!p) { root.innerHTML = '<p class="msg">This product was not found. <a href="index.html">See all products</a>.</p>'; return; }
+  document.title = p.name + " | " + shop.name;
+  const imgs = p.images.length ? p.images : [""];
+  let cur = 0;
+
+  root.innerHTML = `
+    <div class="slider">
+      <div class="stage" id="stage">
+        <img id="main" alt="${esc(p.name)}">
+        ${imgs.length > 1 ? '<button class="arrow prev" aria-label="Previous photo">‹</button><button class="arrow next" aria-label="Next photo">›</button>' : ""}
+      </div>
+      ${imgs.length > 1 ? '<div class="thumbs" id="thumbs">' + imgs.map((s, i) =>
+        `<button aria-label="Show photo ${i + 1}"><img src="${esc(s)}" alt=""></button>`).join("") + "</div>" : ""}
+    </div>
+    <div class="info">
+      <h1>${esc(p.name)}</h1>
+      <p class="price">${money(shop, p.price)}</p>
+      <p>${esc(p.description || "")}</p>
+      <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1" inputmode="numeric"></div>
+      <div class="field"><label for="notes">Size, colour or other details</label><textarea id="notes" rows="2"></textarea></div>
+      <button class="btn" id="order">Order on WhatsApp</button>
+      <p class="note">This opens WhatsApp with your order filled in. Payment details are shared there.</p>
+    </div>`;
+  fixBrokenImages(root);
+
+  const main = document.getElementById("main");
+  const thumbs = [...root.querySelectorAll(".thumbs button")];
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    main.onerror = () => { main.onerror = null; main.src = PLACEHOLDER; };
+    main.src = imgs[cur] || PLACEHOLDER;
+    thumbs.forEach((t, k) => t.setAttribute("aria-current", k === cur));
+  }
+  show(0);
+  thumbs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+  const prev = root.querySelector(".prev"), next = root.querySelector(".next");
+  if (prev) { prev.onclick = () => show(cur - 1); next.onclick = () => show(cur + 1); }
+
+  // Swipe on phones
+  let x0 = null;
+  const stage = document.getElementById("stage");
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  });
+
+  document.getElementById("order").onclick = () => {
+    const qty = Math.max(1, parseInt(document.getElementById("qty").value, 10) || 1);
+    const notes = document.getElementById("notes").value.trim();
+    const total = money(shop, p.price * qty);
+    const text = `Hi, I'd like to order:\n${p.name} x ${qty}\nTotal: ${total}` + (notes ? `\nDetails: ${notes}` : "") + `\nLink: ${location.href}`;
+    window.open("https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  };
+}).catch(() => {
+  root.innerHTML = '<p class="msg">Product could not be loaded. Check that products.json is valid JSON.</p>';
+});
+</script>
+</body>
+</html>
