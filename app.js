@@ -19,3 +19,10 @@ function fixBrokenImages(root) {
     img.addEventListener("error", () => { img.onerror = null; img.src = PLACEHOLDER; });
   });
 }
+
+// Shows the logo (if set in products.json) next to the shop name
+function renderBrand(shop, el) {
+  el.innerHTML = (shop.logo ? `<img class="logo" src="${esc(shop.logo)}" alt="">` : "") + `<span>${esc(shop.name)}</span>`;
+  const img = el.querySelector("img");
+  if (img) img.onerror = () => img.remove();
+}
