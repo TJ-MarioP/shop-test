@@ -1,31 +1,32 @@
 {
   "shop": {
-    "name": "IceBay",
-    "tagline": "Ice treats, ordered on WhatsApp. We confirm every order personally.",
-    "whatsapp": "919999999999",
+    "name": "Artloom",
+    "logo": "images/logo.png",
+    "tagline": "Bring life to you walls and space - a little art for everyday.",
+    "whatsapp": "919626700965",
     "currency": "₹"
   },
   "products": [
     {
-      "id": "icelolipops",
-      "name": "Icelolipops",
-      "price": 20,
-      "description": "Frozen lolly on a stick in fruity flavours. Tell us your preferred flavours when you order.",
-      "images": ["images/icelolipops-1.jpg"]
+      "id": "desk-calenderSL",
+      "name": "Desk Calender - Slow living.",
+      "price": 300,
+      "description": "START YOUR YEAR OF SLOW LIVING 12 months. 12 quiet moments. One gentle reminder to slow down. Step away from the rush and rediscover the beauty of ordinary days. A Year of Slow Living is an illustrated desktop calendar inspired by unhurried mornings, good books, growing plants, rainy windows, slow walks, sunsets and nights beneath the stars. Designed with soothing three-color palettes and thoughtfully illustrated moments, every page invites you to pause, breathe, and enjoy life at your own pace. Slow down. Notice more. Live gently.",
+      "images": ["images/desk-calenderSL-1.jpg"]
     },
     {
-      "id": "duet-sticks",
-      "name": "Duet Sticks",
-      "price": 30,
+      "id": "desk-calenderAYU",
+      "name": "Desk Calender - A Year of Us.",
+      "price": 300,
       "description": "Twin ice sticks, two flavours in one pack. Tell us your preferred flavours when you order.",
-      "images": ["images/duet-sticks-1.jpg"]
+      "images": ["images/desk-calenderAYU-1.jpg"]
     },
     {
-      "id": "chocobar-sticks",
-      "name": "Chocobar Sticks",
-      "price": 40,
+      "id": "desk-calenderCE",
+      "name": "Desk Calender - Carl & Ellie.",
+      "price": 300,
       "description": "Chocolate ice bar on a stick.",
-      "images": ["images/chocobar-sticks-1.jpg"]
+      "images": ["images/desk-calenderCE-1.jpg"]
     }
   ]
 }
