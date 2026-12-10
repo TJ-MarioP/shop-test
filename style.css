@@ -38,3 +38,5 @@ header.site p { margin:4px 0 0; color:var(--soft); }
 .btn { display:inline-block; padding:12px 22px; border:0; border-radius:6px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; }
 .note { font-size:.875rem; color:var(--soft); margin-top:10px; }
 .msg { padding:40px 0; color:var(--soft); }
+header.site h1 a { display:inline-flex; align-items:center; gap:12px; }
+.logo { height:44px; width:auto; max-width:120px; object-fit:contain; display:block; }
