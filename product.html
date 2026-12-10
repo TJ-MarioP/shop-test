@@ -14,6 +14,7 @@
   <a class="back" href="index.html">‹ All products</a>
   <div id="product" class="product"><p class="msg">Loading…</p></div>
 </main>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Full size photo"><button aria-label="Close">×</button><img alt=""></div>
 <script src="app.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
@@ -59,6 +60,12 @@ loadData().then(({ shop, products }) => {
   thumbs.forEach((t, i) => t.addEventListener("click", () => show(i)));
   const prev = root.querySelector(".prev"), next = root.querySelector(".next");
   if (prev) { prev.onclick = () => show(cur - 1); next.onclick = () => show(cur + 1); }
+
+  // Tap the photo to see it full size
+  const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+  main.addEventListener("click", () => { lbImg.src = main.src; lb.classList.add("open"); });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 
   // Swipe on phones
   let x0 = null;
