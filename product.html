@@ -20,7 +20,7 @@ const id = new URLSearchParams(location.search).get("id");
 const root = document.getElementById("product");
 
 loadData().then(({ shop, products }) => {
-  document.getElementById("shopName").textContent = shop.name;
+  renderBrand(shop, document.getElementById("shopName"));
   const p = products.find(x => x.id === id);
   if (!p) { root.innerHTML = '<p class="msg">This product was not found. <a href="index.html">See all products</a>.</p>'; return; }
   document.title = p.name + " | " + shop.name;
