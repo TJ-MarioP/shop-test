@@ -18,7 +18,7 @@
 <script>
 loadData().then(({ shop, products }) => {
   document.title = shop.name;
-  document.getElementById("shopName").textContent = shop.name;
+  renderBrand(shop, document.getElementById("shopName"));
   document.getElementById("tagline").textContent = shop.tagline || "";
   const grid = document.getElementById("grid");
   if (!products.length) { grid.innerHTML = '<p class="msg">No products yet. Check back soon.</p>'; return; }
