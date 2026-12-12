@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -40,7 +40,7 @@ loadData().then(({ shop, products }) => {
     <div class="info">
       <h1>${esc(p.name)}</h1>
       <p class="price">${money(shop, p.price)}</p>
-      <p>${esc(p.description || "")}</p>
+      <div class="desc">${[].concat(p.description || []).flatMap(d => String(d).split("\n")).filter(s => s.trim()).map(s => `<p>${esc(s)}</p>`).join("")}</div>
       <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1" inputmode="numeric"></div>
       <button class="btn" id="order">Order on WhatsApp</button>
       <p class="note">This opens WhatsApp with your order filled in. Payment details are shared there.</p>
