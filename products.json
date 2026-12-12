@@ -11,22 +11,41 @@
       "id": "desk-calenderSL",
       "name": "Desk Calender - Slow living.",
       "price": 300,
-      "description": "START YOUR YEAR OF SLOW LIVING 12 months. 12 quiet moments. One gentle reminder to slow down. Step away from the rush and rediscover the beauty of ordinary days. A Year of Slow Living is an illustrated desktop calendar inspired by unhurried mornings, good books, growing plants, rainy windows, slow walks, sunsets and nights beneath the stars. Designed with soothing three-color palettes and thoughtfully illustrated moments, every page invites you to pause, breathe, and enjoy life at your own pace. Slow down. Notice more. Live gently.",
-      "images": ["images/desk-calenderSL-1.jpeg","images/desk-calenderSL-2.jpeg"]
+      "description": [
+        "START YOUR YEAR OF SLOW LIVING",
+        "12 months. 12 quiet moments. One gentle reminder to slow down.",
+        "Step away from the rush and rediscover the beauty of ordinary days. A Year of Slow Living is an illustrated desktop calendar inspired by unhurried mornings, good books, growing plants, rainy windows, slow walks, sunsets and nights beneath the stars.",
+        "Designed with soothing three-color palettes and thoughtfully illustrated moments, every page invites you to pause, breathe, and enjoy life at your own pace.",
+        "Slow down. Notice more. Live gently."
+      ],
+      "images": [
+        "images/desk-calenderSL-1.jpeg",
+        "images/desk-calenderSL-2.jpeg"
+      ]
     },
     {
       "id": "desk-calenderAYU",
       "name": "Desk Calender - A Year of Us.",
       "price": 300,
-      "description": "Twin ice sticks, two flavours in one pack. Tell us your preferred flavours when you order.",
-      "images": ["images/desk-calenderAYU-1.jpeg","images/desk-calenderAYU-2.jpeg"]
+      "description": [
+        "2 months. 12 little adventures. Countless memories. One beautiful love story.",
+        "Celebrate the beauty of togetherness through the little moments that make a relationship special. A Year of Us is an illustrated desktop calendar inspired by everyday love — cozy coffee dates, rainy-day cuddles, cooking together, evening walks, playful moments, shared dreams and quiet nights spent side by side.",
+        "Designed with soothing three-colour palettes and thoughtfully illustrated couple moments, every month captures a beautiful memory and reminds you that love isn’t just about grand gestures, but the little things you share every day.",
+        "Little moments. Shared memories. A lifetime of love",
+      ],
+      "images": [
+        "images/desk-calenderAYU-1.jpeg",
+        "images/desk-calenderAYU-2.jpeg"
+      ]
     },
     {
       "id": "desk-calenderCE",
       "name": "Desk Calender - Carl & Ellie.",
       "price": 300,
       "description": "Chocolate ice bar on a stick.",
-      "images": ["images/desk-calenderCE-1.jpeg"]
+      "images": [
+        "images/desk-calenderCE-1.jpeg"
+      ]
     }
   ]
 }
