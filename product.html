@@ -42,7 +42,6 @@ loadData().then(({ shop, products }) => {
       <p class="price">${money(shop, p.price)}</p>
       <p>${esc(p.description || "")}</p>
       <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1" inputmode="numeric"></div>
-      <div class="field"><label for="notes">Size, colour or other details</label><textarea id="notes" rows="2"></textarea></div>
       <button class="btn" id="order">Order on WhatsApp</button>
       <p class="note">This opens WhatsApp with your order filled in. Payment details are shared there.</p>
     </div>`;
@@ -79,7 +78,7 @@ loadData().then(({ shop, products }) => {
 
   document.getElementById("order").onclick = () => {
     const qty = Math.max(1, parseInt(document.getElementById("qty").value, 10) || 1);
-    const notes = document.getElementById("notes").value.trim();
+    const notes = "";
     const total = money(shop, p.price * qty);
     const text = `Hi, I'd like to order:\n${p.name} x ${qty}\nTotal: ${total}` + (notes ? `\nDetails: ${notes}` : "") + `\nLink: ${location.href}`;
     window.open("https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
