@@ -1,4 +1,4 @@
-:root { --ink:#651e00; --soft:#651e00; --line:#d5dedc; --bg:#fef7e5; --tint:#f5ebd0; --accent:#1f8a5b; --accent-ink:#ffffff; }
+:root { --ink:#651e00; --soft:#8a4a2b; --line:#d5dedc; --bg:#fef7e5; --tint:#f5ebd0; --accent:#1f8a5b; --accent-ink:#ffffff; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color:inherit; }
