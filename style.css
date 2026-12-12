@@ -42,3 +42,4 @@ header.site h1 a { display:inline-flex; align-items:center; gap:12px; }
 .lightbox.open { display:flex; }
 .lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
 .lightbox button { position:absolute; top:12px; right:12px; width:44px; height:44px; border:0; border-radius:50%; background:rgba(255,255,255,.9); color:#12302f; font-size:1.5rem; cursor:pointer; }
+.desc p { margin:0 0 14px; color:var(--soft); max-width:60ch; }
